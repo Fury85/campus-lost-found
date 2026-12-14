@@ -1,6 +1,6 @@
 import React from "react";
 
-const Browse = () => {
+const Browse = (props) => {
   return (
     <div>
       <h1 className="text-2xl font-bold">Browse Page</h1>
