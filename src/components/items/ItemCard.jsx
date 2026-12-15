@@ -2,7 +2,7 @@ import React from "react";
 
 const ItemCard = ({ item }) => {
   return (
-    <div className="border rounded-lg p-4 shadow-sm">
+    <div className="w-full h-full border rounded-lg p-4 shadow-sm">
       <div>
         <span
           className={`px-2 py-1 rounded text-sm font-medium capitalize ${

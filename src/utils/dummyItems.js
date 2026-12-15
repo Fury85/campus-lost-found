@@ -65,3 +65,5 @@ export const dummyItems = [
         userId: "u5",
     },
 ]
+
+export default dummyItems;
