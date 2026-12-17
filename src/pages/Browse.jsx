@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ItemCard from "../components/items/ItemCard";
 import dummyItems from "../utils/dummyItems";
 
@@ -15,12 +15,13 @@ const Browse = () => {
   });
 
   return (
-    <div className="flex">
-      <section className="left-section w-1/5"></section>
+    <div className="flex gap-5">
+      <section className="left-section w-1/5 max-h-screen bg-red-300"></section>
 
-      <section className="right-section w-4/5 flex flex-col">
+      <section className="right-section w-4/5 max-h-screen flex flex-col">
         <div className="search-section">
           <input
+            value={searchText}
             onChange={(e) => {
               setSearchText(e.target.value);
             }}
@@ -56,7 +57,7 @@ const Browse = () => {
           <div className="sort"></div>
         </div>
 
-        <div className="cards-section flex items-center justify-center gap-8">
+        <div className="cards-section grid grid-cols-3 gap-5">
           {filteredItems.map((items) => (
             <ItemCard key={items.id} item={items} />
           ))}

@@ -4,7 +4,7 @@ const Navbar = () => {
   return (
     <div>
       <div>
-        <Link>Campus Lost $ Found</Link>
+        <Link>Campus Lost & Found</Link>
       </div>
       <div>
         <NavLink
