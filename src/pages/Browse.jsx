@@ -15,6 +15,10 @@ const Browse = () => {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedLocation, setSelectedLocation] = useState("all");
+  const [sortBy, setSortBy] = useState("latest");
+
+  const lostCount = dummyItems.filter((item) => item.type === "lost").length;
+  const foundCount = dummyItems.filter((item) => item.type === "found").length;
 
   const filteredItems = dummyItems.filter((item) => {
     const matchesTab = activeTab === "all" || item.type === activeTab;
@@ -28,14 +32,34 @@ const Browse = () => {
     return matchesTab && matchesSearch && matchesCategory && matchesLocation;
   });
 
+  const sortedItems = [...filteredItems].sort((a, b) => {
+    if (sortBy === "latest") {
+      return new Date(b.date) - new Date(a.date);
+    }
+    return new Date(a.date) - new Date(b.date);
+  });
+
   return (
     <div className="flex gap-5">
       <section className="left-section w-1/5 max-h-screen bg-red-300">
+        <div className="flex items-center justify-between px-5 pt-3">
+          <h2 className="text-xl font-bold">Filters</h2>
+          <button
+            onClick={() => {
+              setSelectedCategory("all");
+              setSelectedLocation("all");
+            }}
+            className="font-medium cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
         <div className=" flex flex-col p-5 gap-2">
           <label className="text-xl font-bold" htmlFor="category">
             Category
           </label>
           <select
+            id="category"
             className="w-40 font-medium"
             value={selectedCategory}
             onChange={(e) => {
@@ -56,6 +80,7 @@ const Browse = () => {
             Location
           </label>
           <select
+            id="location"
             className="w-40 font-medium"
             value={selectedLocation}
             onChange={(e) => {
@@ -86,36 +111,53 @@ const Browse = () => {
           />
         </div>
 
-        <div className="heading-section flex items-center justify-between gap-2">
-          <div className="headings flex gap-6">
+        <div className="top-section flex items-center justify-between gap-2">
+          <div className="btns flex gap-6">
             <button
               onClick={() => setActiveTab("all")}
               className="font-bold text-xl px-8 py-2 hover:cursor-pointer"
             >
-              All
+              All ({dummyItems.length})
             </button>
             <button
               onClick={() => setActiveTab("lost")}
               className="font-bold text-xl px-8 py-2 hover:cursor-pointer"
             >
-              Lost
+              Lost ({lostCount})
             </button>
             <button
               onClick={() => setActiveTab("found")}
               className="font-bold text-xl px-8 py-2 hover:cursor-pointer"
             >
-              Found
+              Found ({foundCount})
             </button>
           </div>
 
-          <div className="sort"></div>
+          <div className="sort">
+            <label htmlFor="sort">Sort by :</label>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              id="sort"
+              className="w-24 font-medium"
+            >
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+          </div>
         </div>
 
-        <div className="cards-section grid grid-cols-3 gap-5">
-          {filteredItems.map((items) => (
-            <ItemCard key={items.id} item={items} />
-          ))}
-        </div>
+        {filteredItems.length === 0 ? (
+          <div className="text-center text-gray-600 font-medium">
+            No items Found
+          </div>
+        ) : (
+          <div className="cards-section grid grid-cols-3 gap-5">
+            {sortedItems.map((items) => (
+              <ItemCard key={items.id} item={items} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
