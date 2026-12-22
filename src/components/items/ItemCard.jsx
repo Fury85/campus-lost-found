@@ -1,4 +1,5 @@
 import { MapPin, Clock4 } from "lucide-react";
+import { timeAgo } from "../../utils/timeAgo";
 
 const ItemCard = ({ item }) => {
   return (
@@ -28,7 +29,7 @@ const ItemCard = ({ item }) => {
         </p>
         <p className="flex items-center gap-2 text-sm text-gray-600 mb-2">
           <Clock4 strokeWidth={1} />
-          {item.date}
+          {timeAgo(item.date)}
         </p>
       </div>
     </div>
