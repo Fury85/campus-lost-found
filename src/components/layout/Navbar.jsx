@@ -9,7 +9,7 @@ const linkClass = ({ isActive }) =>
 
 const Navbar = () => {
   return (
-    <nav className="w-full h-20 sticky top-0 z-10 flex items-center justify-between px-6 bg-white border-b border-gray-200">
+    <nav className="w-full h-20 sticky top-0 z-50 flex items-center justify-between px-6 bg-white border-b border-gray-200">
       {/* Logo */}
       <Link to="/" className="h-full flex items-center py-2">
         <img

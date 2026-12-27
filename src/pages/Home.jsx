@@ -1,7 +1,7 @@
 import { Search, FileText, Plus, Link2, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import ItemCard from "../components/items/ItemCard";
-import { dummyItems } from "../utils/dummyItems";
+import dummyItems from "../utils/dummyItems";
 
 const features = [
   {
@@ -110,7 +110,7 @@ const Home = () => {
           <h2 className="text-2xl font-bold text-gray-800">Recently Posted</h2>
           <Link
             to="/browse"
-            className="text-sm font-medium text-blue-600 hover:underline"
+            className="text-sm font-medium text-primary hover:underline"
           >
             View All →
           </Link>
