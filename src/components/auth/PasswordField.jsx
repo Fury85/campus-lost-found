@@ -2,13 +2,20 @@ import { useState } from "react";
 import { LockKeyhole, Eye, EyeOff } from "lucide-react";
 import InputField from "./InputField";
 
-const PasswordField = ({ id = "password", label = "Password" }) => {
+const PasswordField = ({
+  id = "password",
+  label = "Password",
+  value,
+  onChange,
+}) => {
   const [show, setShow] = useState(false);
 
   return (
     <InputField
       id={id}
       label={label}
+      value={value}
+      onChange={onChange}
       icon={LockKeyhole}
       type={show ? "text" : "password"}
       placeholder="••••••••"

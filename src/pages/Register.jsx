@@ -14,14 +14,23 @@ const Register = () => {
     confirm: "",
   });
 
+  const [errorMessage, setErrorMessage] = useState("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirm) {
-      console.error("Both Password are not same");
+      setErrorMessage("Both Passwords are not same");
       return;
     }
+
+    setErrorMessage("");
     console.log(formData);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
   };
 
   return (
@@ -29,10 +38,7 @@ const Register = () => {
       title="Create Account"
       subtitle="Sign up to report and find lost items"
     >
-      <form
-        className="mt-6 flex flex-col gap-4"
-        onSubmit={(e) => e.preventDefault()}
-      >
+      <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
         <InputField
           id="name"
           label="Name"
@@ -40,6 +46,7 @@ const Register = () => {
           type="text"
           placeholder="John Doe"
           value={formData.name}
+          onChange={handleChange}
         />
 
         <InputField
@@ -49,18 +56,25 @@ const Register = () => {
           type="email"
           placeholder="your@email.com"
           value={formData.email}
+          onChange={handleChange}
         />
 
         <PasswordField
           id="password"
           label="Password"
           value={formData.password}
+          onChange={handleChange}
         />
+
         <PasswordField
           id="confirm"
           label="Confirm Password"
           value={formData.confirm}
+          onChange={handleChange}
         />
+
+        {errorMessage && <p className="text-sm text-red-500">{errorMessage}</p>}
+
         <button
           type="submit"
           className="w-full cursor-pointer rounded-lg bg-primary py-3 text-sm font-bold text-white hover:opacity-90"
